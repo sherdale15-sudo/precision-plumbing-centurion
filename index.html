@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1930">
+    <meta name="description" content="Precision Plumbing Centurion provides trusted 24/7 emergency and general plumbing services in Centurion. Based in Irene. Call 062 200 9258 for assistance or a quote.">
+    <title>Precision Plumbing Centurion | 24/7 Emergency Plumbers</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#0b1930',
+                        navyLight: '#142947',
+                        orange: '#ff6b22',
+                        orangeDark: '#e95816',
+                        soft: '#f5f7fa'
+                    },
+                    fontFamily: {
+                        sans: ['DM Sans', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'DM Sans', sans-serif; }
+        h1, h2, h3, .heading { font-family: 'Manrope', sans-serif; }
+
+        .hero-overlay {
+            background: linear-gradient(90deg, rgba(7,19,38,.96) 0%, rgba(7,19,38,.84) 52%, rgba(7,19,38,.38) 100%);
+        }
+
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=2000&q=85');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-card {
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(11,25,48,.10);
+        }
+
+        .orange-line {
+            width: 58px;
+            height: 4px;
+            background: #ff6b22;
+            border-radius: 10px;
+        }
+
+        .mobile-bar {
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+    </style>
+</head>
+
+<body class="bg-white text-slate-800">
+
+<!-- TOP BAR -->
+<div class="bg-navy text-white text-sm hidden md:block">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+        <div class="flex items-center gap-5">
+            <span class="flex items-center gap-2">
+                <span class="text-orange">●</span>
+                Based in Irene, Centurion
+            </span>
+            <span class="flex items-center gap-2">
+                <span class="text-orange">●</span>
+                Open 24 Hours, Monday – Sunday
+            </span>
+        </div>
+        <a href="tel:+27622009258" class="font-bold hover:text-orange transition">
+            Call: 062 200 9258
+        </a>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<header class="sticky top-0 z-50 bg-white shadow-sm">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-6 py-4 flex items-center justify-between">
+
+        <a href="#home" class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-navy flex items-center justify-center">
+                <svg class="w-8 h-8 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.5C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11.5Z"/>
+                    <path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2.5"/>
+                </svg>
+            </div>
+            <div>
+                <div class="heading font-extrabold text-navy text-lg leading-tight">
+                    PRECISION
+                </div>
+                <div class="text-xs font-bold tracking-[.18em] text-orange">
+                    PLUMBING CENTURION
+                </div>
+            </div>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-8 font-semibold text-sm text-slate-700">
+            <a href="#home" class="hover:text-orange transition">Home</a>
+            <a href="#about" class="hover:text-orange transition">About Us</a>
+            <a href="#services" class="hover:text-orange transition">Our Services</a>
+            <a href="#why-us" class="hover:text-orange transition">Why Choose Us</a>
+            <a href="#contact" class="hover:text-orange transition">Contact</a>
+        </div>
+
+        <div class="hidden md:flex items-center gap-3">
+            <a href="tel:+27622009258"
+               class="bg-navy text-white px-5 py-3 rounded-lg font-bold text-sm hover:bg-navyLight transition">
+                Call Now
+            </a>
+            <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20would%20like%20a%20quote.and"
+               target="_blank"
+               class="bg-orange text-white px-5 py-3 rounded-lg font-bold text-sm hover:bg-orangeDark transition">
+                WhatsApp Quote
+            </a>
+        </div>
+
+        <button id="menuBtn" class="lg:hidden text-navy p-2" aria-label="Open navigation menu" aria-expanded="false">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t px-6 py-5 space-y-4">
+        <a href="#home" class="block font-semibold">Home</a>
+        <a href="#about" class="block font-semibold">About Us</a>
+        <a href="#services" class="block font-semibold">Our Services</a>
+        <a href="#why-us" class="block font-semibold">Why Choose Us</a>
+        <a href="#contact" class="block font-semibold">Contact</a>
+        <a href="tel:+27622009258" class="block text-orange font-bold">Call 062 200 9258</a>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero relative min-h-[650px] flex items-center">
+    <div class="absolute inset-0 hero-overlay"></div>
+
+    <div class="relative max-w-7xl mx-auto px-6 py-24 w-full">
+        <div class="max-w-3xl">
+
+            <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white rounded-full px-4 py-2 text-sm font-semibold mb-7">
+                <span class="w-2 h-2 bg-orange rounded-full animate-pulse"></span>
+                AVAILABLE 24 HOURS · 7 DAYS A WEEK
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.13] mb-6">
+                Trusted Plumbing.
+                <span class="text-orange">Precise Solutions.</span>
+                Every Time.
+            </h1>
+
+            <p class="text-lg sm:text-xl text-slate-200 leading-relaxed max-w-2xl mb-5">
+                Trusted 24/7 Emergency & General Plumbers in Centurion — Trading Since 2014
+            </p>
+
+            <p class="text-slate-300 text-base leading-relaxed max-w-xl mb-9">
+                From burst pipes and geyser problems to leak detection and blocked drains, we're ready to help keep your home and business running smoothly.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="tel:+27622009258"
+                   class="inline-flex justify-center items-center gap-3 bg-orange hover:bg-orangeDark text-white font-bold px-8 py-4 rounded-lg transition shadow-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 0 1 2-2h3.28a2 2 0 0 1 1.9 1.37l1.1 3.3a2 2 0 0 1-.5 2.1l-1.5 1.5a16 16 0 0 0 6.5 6.5l1.5-1.5a2 2 0 0 1 2.1-.5l3.3 1.1A2 2 0 0 1 21 18.28V21a2 2 0 0 1-2 2h-1C9.16 23 1 14.84 1 5.99V5z"/>
+                    </svg>
+                    Call Now – 062 200 9258
+                </a>
+
+                <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20would%20like%20a%20quote.and"
+                   target="_blank"
+                   class="inline-flex justify-center items-center gap-3 bg-white text-navy font-bold px-8 py-4 rounded-lg hover:bg-slate-100 transition">
+                    <svg class="w-5 h-5 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.52 3.48A11.87 11.87 0 0 0 12.07 0C5.48 0 .12 5.36.12 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.25-1.64a11.92 11.92 0 0 0 5.81 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.89 9.89 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9a9.84 9.84 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35Z"/>
+                    </svg>
+                    WhatsApp for a Quote
+                </a>
+            </div>
+
+            <div class="flex flex-wrap gap-6 mt-10 text-white text-sm font-semibold">
+                <span class="flex items-center gap-2">✓ Emergency Plumbing</span>
+                <span class="flex items-center gap-2">✓ Residential & Commercial</span>
+                <span class="flex items-center gap-2">✓ Centurion & Surrounding Areas</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="bg-white relative -mt-1">
+    <div class="max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 bg-white shadow-xl rounded-2xl py-8 px-6 relative z-10 border border-slate-100">
+
+            <div class="text-center">
+                <div class="text-orange text-3xl font-extrabold">4.8 ★</div>
+                <div class="font-bold text-navy text-sm mt-1">Google Rating</div>
+                <div class="text-slate-500 text-xs mt-1">177+ Happy Customers</div>
+            </div>
+
+            <div class="text-center">
+                <div class="text-orange text-3xl font-extrabold">2014</div>
+                <div class="font-bold text-navy text-sm mt-1">Trading Since</div>
+                <div class="text-slate-500 text-xs mt-1">Years of Experience</div>
+            </div>
+
+            <div class="text-center">
+                <div class="text-orange text-3xl font-extrabold">24/7</div>
+                <div class="font-bold text-navy text-sm mt-1">Availability</div>
+                <div class="text-slate-500 text-xs mt-1">Monday – Sunday</div>
+            </div>
+
+            <div class="text-center">
+                <div class="text-orange text-3xl font-extrabold">100%</div>
+                <div class="font-bold text-navy text-sm mt-1">Customer Focus</div>
+                <div class="text-slate-500 text-xs mt-1">Quality Service</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-24 bg-soft">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+
+        <div class="relative">
+            <img
+                src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1000&q=85"
+                alt="Professional plumbing maintenance"
+                class="rounded-2xl shadow-xl w-full h-[430px] object-cover"
+            >
+
+            <div class="absolute -bottom-7 -right-3 md:-right-7 bg-orange text-white p-6 rounded-xl shadow-xl">
+                <div class="text-4xl font-extrabold">10+</div>
+                <div class="font-bold text-sm">Years of Service</div>
+            </div>
+        </div>
+
+        <div class="pt-6 lg:pt-0">
+            <span class="text-orange uppercase tracking-[.2em] text-sm font-extrabold">Who We Are</span>
+
+            <h2 class="text-3xl md:text-4xl font-extrabold text-navy mt-4 mb-5 leading-tight">
+                Plumbing Services You Can Depend On
+            </h2>
+
+            <div class="orange-line mb-7"></div>
+
+            <p class="text-slate-600 leading-relaxed mb-5">
+                Precision Plumbing Centurion provides emergency and general plumbing services to homeowners and businesses throughout Centurion and surrounding suburbs.
+            </p>
+
+            <p class="text-slate-600 leading-relaxed mb-7">
+                Based in Irene and trading since 2014, we understand how important reliable plumbing is. Whether you're dealing with an unexpected plumbing emergency or need routine maintenance, our focus is on responsive service, clear communication and practical solutions.
+            </p>
+
+            <div class="space-y-4">
+                <div class="flex items-start gap-3">
+                    <div class="bg-orange/10 text-orange rounded-lg p-2 font-bold">✓</div>
+                    <div>
+                        <h3 class="font-bold text-navy">Emergency & General Plumbing</h3>
+                        <p class="text-sm text-slate-500">Assistance when you need it most.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <div class="bg-orange/10 text-orange rounded-lg p-2 font-bold">✓</div>
+                    <div>
+                        <h3 class="font-bold text-navy">Clear Communication</h3>
+                        <p class="text-sm text-slate-500">Transparent quotations and straightforward service.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <div class="bg-orange/10 text-orange rounded-lg p-2 font-bold">✓</div>
+                    <div>
+                        <h3 class="font-bold text-navy">Local Centurion Service</h3>
+                        <p class="text-sm text-slate-500">Based in Irene, serving surrounding suburbs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20would%20like%20a%20quote.and"
+               target="_blank"
+               class="inline-flex mt-8 items-center gap-2 bg-navy text-white px-7 py-4 rounded-lg font-bold hover:bg-orange transition">
+                Request a Quote
+                <span>→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <span class="text-orange uppercase tracking-[.2em] text-sm font-extrabold">What We Do</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-navy mt-4 mb-5">
+                Our Plumbing Services
+            </h2>
+            <div class="orange-line mx-auto mb-6"></div>
+            <p class="text-slate-500 leading-relaxed">
+                Professional plumbing solutions for homes and businesses in Centurion. From urgent repairs to everyday plumbing needs, we're ready to assist.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+            <!-- SERVICE 1 -->
+            <div class="service-card bg-soft rounded-2xl p-8 border border-slate-100">
+                <div class="w-14 h-14 rounded-xl bg-navy flex items-center justify-center mb-6">
+                    <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.36-6.36-2.12 2.12M7.76 16.24l-2.12 2.12m12.72 0-2.12-2.12M7.76 7.76 5.64 5.64M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-extrabold text-navy mb-3">24/7 Emergency Plumbing & Burst Pipes</h3>
+                <p class="text-slate-500 leading-relaxed text-sm">
+                    Urgent plumbing assistance for burst pipes, unexpected leaks and plumbing emergencies that require prompt attention.
+                </p>
+                <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20need%20emergency%20plumbing%20assistance."
+                   target="_blank" class="inline-block mt-6 text-orange font-bold text-sm hover:text-navy">Get Emergency Help →</a>
+            </div>
+
+            <!-- SERVICE 2 -->
+            <div class="service-card bg-soft rounded-2xl p-8 border border-slate-100">
+                <div class="w-14 h-14 rounded-xl bg-navy flex items-center justify-center mb-6">
+                    <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2.5C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11.5Z"/>
+                        <path stroke-width="1.8" stroke-linecap="round" d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2.5"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-extrabold text-navy mb-3">Geyser Repairs, Replacements & Maintenance</h3>
+                <p class="text-slate-500 leading-relaxed text-sm">
+                    Plumbing assistance for geyser faults, replacements, maintenance and hot water problems.
+                </p>
+                <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20need%20assistance%20with%20my%20geyser."
+                   target="_blank" class="inline-block mt-6 text-orange font-bold text-sm hover:text-navy">Request Geyser Assistance →</a>
+            </div>
+
+            <!-- SERVICE 3 -->
+            <div class="service-card bg-soft rounded-2xl p-8 border border-slate-100">
+                <div class="w-14 h-14 rounded-xl bg-navy flex items-center justify-center mb-6">
+                    <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="10.5" cy="10.5" r="6.5" stroke-width="1.8"/>
+                        <path stroke-width="1.8" stroke-linecap="round" d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-extrabold text-navy mb-3">Precision Leak Detection (Home & Pool Leaks)</h3>
+                <p class="text-slate-500 leading-relaxed text-sm">
+                    Assistance with identifying potential hidden water leaks in residential properties and swimming pools.
+                </p>
+                <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20need%20leak%20detection%20assistance."
+                   target="_blank" class="inline-block mt-6 text-orange font-bold text-sm hover:text-navy">Ask About Leak Detection →</a>
+            </div>
+
+            <!-- SERVICE 4 -->
+            <div class="service-card bg-soft rounded-2xl p-8 border border-slate-100">
+                <div class="w-14 h-14 rounded-xl bg-navy flex items-center justify-center mb-6">
+                    <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5h16v14H4zM8 9h8M8 13h5M8 16h3"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-extrabold text-navy mb-3">Blocked Drains & General Plumbing Repairs</h3>
+                <p class="text-slate-500 leading-relaxed text-sm">
+                    Help with blocked drains, drainage problems, leaking fittings and everyday plumbing repairs.
+                </p>
+                <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20need%20help%20with%20a%20blocked%20drain%20or%20plumbing%20repair."
+                   target="_blank" class="inline-block mt-6 text-orange font-bold text-sm hover:text-navy">Get Plumbing Assistance →</a>
+            </div>
+
+            <!-- SERVICE 5 -->
+            <div class="service-card bg-soft rounded-2xl p-8 border border-slate-100">
+                <div class="w-14 h-14 rounded-xl bg-navy flex items-center justify-center mb-6">
+                    <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M5 5l14 14M19 5 5 19"/>
+                        <circle cx="12" cy="12" r="9" stroke-width="1.8"/>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-extrabold text-navy mb-3">Fast, Transparent Quotations</h3>
+                <p class="text-slate-500 leading-relaxed text-sm">
+                    Get in touch to discuss your plumbing requirements and request a clear quotation before proceeding with work.
+                </p>
+                <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20would%20like%20a%20quote.and"
+                   target="_blank" class="inline-block mt-6 text-orange font-bold text-sm hover:text-navy">Request Your Quote →</a>
+            </div>
+
+            <!-- SERVICE 6 -->
+            <div class="rounded-2xl p-8 bg-navy text-white flex flex-col justify-center">
+                <div class="text-orange text-sm font-extrabold tracking-[.18em] mb-4">NEED A PLUMBER?</div>
+                <h3 class="text-2xl font-extrabold mb-4">Let's Get Your Plumbing Sorted.</h3>
+                <p class="text-slate-300 text-sm leading-relaxed mb-7">
+                    Don't let plumbing problems disrupt your day. Contact Precision Plumbing Centurion for assistance.
+                </p>
+                <a href="tel:+27622009258"
+                   class="inline-flex justify-center items-center gap-2 bg-orange text-white font-bold rounded-lg px-5 py-4 hover:bg-orangeDark transition">
+                    Call 062 200 9258 →
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why-us" class="py-24 bg-navy text-white relative overflow-hidden">
+    <div class="absolute -right-32 -top-32 w-96 h-96 rounded-full border-[50px] border-white/5"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-orange uppercase tracking-[.2em] text-sm font-extrabold">The Precision Difference</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold mt-4 mb-5">
+                Why Choose Precision Plumbing?
+            </h2>
+            <div class="orange-line mx-auto mb-6"></div>
+            <p class="text-slate-300 leading-relaxed">
+                When plumbing problems happen, you need a service provider you can trust. We focus on responsiveness, transparency and dependable service.
+            </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-2xl bg-orange/15 border border-orange/30 flex items-center justify-center mx-auto mb-6">
+                    <span class="text-orange text-2xl font-extrabold">10+</span>
+                </div>
+                <h3 class="text-lg font-extrabold mb-3">Trading Since 2014</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Established plumbing service with over a decade of business history.
+                </p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-2xl bg-orange/15 border border-orange/30 flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" stroke-width="1.8"/>
+                        <path d="M12 7v5l3 2" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-extrabold mb-3">24/7 Rapid Response</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Open 24 hours, Monday to Sunday, for emergency and general plumbing enquiries.
+                </p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-2xl bg-orange/15 border border-orange/30 flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-orange" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14l-5-4.87 6.91-1.01L12 2Z"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-extrabold mb-3">4.8-Star Customer Rating</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Rated 4.8 stars on Google, with 177+ happy customers.
+                </p>
+            </div>
+
+            <div class="text-center">
+                <div class="w-16 h-16 rounded-2xl bg-orange/15 border border-orange/30 flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-8 h-8 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 2 4 5v6c0 5.2 3.4 9.1 8 11 4.6-1.9 8-5.8 8-11V5l-8-3Z"/>
+                        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.2 2.2 4.8-5"/>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-extrabold mb-3">Upfront Quotes</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Clear quotations and straightforward communication about your plumbing needs.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="py-20 bg-soft">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+            <span class="text-orange uppercase tracking-[.2em] text-sm font-extrabold">Where We Work</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-navy mt-4 mb-5">
+                Proudly Serving Centurion & Surrounding Suburbs
+            </h2>
+            <div class="orange-line mb-7"></div>
+            <p class="text-slate-600 leading-relaxed mb-6">
+                Precision Plumbing Centurion is based in Irene and provides plumbing services throughout Centurion and surrounding suburbs.
+            </p>
+
+            <div class="flex items-start gap-4 mb-6">
+                <div class="bg-orange/10 rounded-lg p-3 text-orange">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s8-6 8-12a8 8 0 1 0-16 0c0 6 8 12 8 12Z"/>
+                        <circle cx="12" cy="9" r="2.5" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-navy">Our Base</h3>
+                    <p class="text-slate-500 text-sm">Irene, Centurion, Gauteng, South Africa</p>
+                </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+                <div class="bg-orange/10 rounded-lg p-3 text-orange">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" stroke-width="2"/>
+                        <path d="M12 7v5l3 2" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-navy">Operating Hours</h3>
+                    <p class="text-slate-500 text-sm">Open 24 Hours, Monday – Sunday</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-2xl overflow-hidden shadow-xl h-[350px]">
+            <iframe
+                title="Precision Plumbing Centurion service area map"
+                src="https://www.google.com/maps?q=Irene%2C%20Centurion%2C%20South%20Africa&output=embed"
+                width="100%"
+                height="100%"
+                style="border:0;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="py-20 bg-orange">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+        <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6">
+            Plumbing Problem? We're Ready to Help.
+        </h2>
+
+        <p class="text-white/90 text-lg max-w-2xl mx-auto mb-9">
+            Whether it's an emergency or a general plumbing requirement, contact Precision Plumbing Centurion today.
+        </p>
+
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <a href="tel:+27622009258"
+               class="bg-navy text-white px-9 py-4 rounded-lg font-extrabold hover:bg-navyLight transition">
+                Call 062 200 9258
+            </a>
+
+            <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20would%20like%20a%20quote.and"
+               target="_blank"
+               class="bg-white text-navy px-9 py-4 rounded-lg font-extrabold hover:bg-slate-100 transition">
+                WhatsApp Us Today
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="text-center mb-14">
+            <span class="text-orange uppercase tracking-[.2em] text-sm font-extrabold">Get In Touch</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-navy mt-4 mb-5">
+                Contact Precision Plumbing
+            </h2>
+            <div class="orange-line mx-auto mb-6"></div>
+            <p class="text-slate-500 max-w-xl mx-auto">
+                Need assistance or want to request a quotation? Get in touch directly using the details below.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-7">
+
+            <div class="bg-soft p-8 rounded-2xl text-center">
+                <div class="w-14 h-14 bg-navy rounded-xl flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a2 2 0 0 1 1.9 1.37l1.1 3.3a2 2 0 0 1-.5 2.1l-1.5 1.5a16 16 0 0 0 6.5 6.5l1.5-1.5a2 2 0 0 1 2.1-.5l3.3 1.1A2 2 0 0 1 21 18.28V21a2 2 0 0 1-2 2h-1C9.16 23 1 14.84 1 5.99V5z"/>
+                    </svg>
+                </div>
+                <h3 class="font-extrabold text-navy text-lg mb-2">Call Us</h3>
+                <p class="text-slate-500 text-sm mb-4">Speak to us about your plumbing needs.</p>
+                <a href="tel:+27622009258" class="text-orange font-extrabold text-lg">
+                    062 200 9258
+                </a>
+            </div>
+
+            <div class="bg-soft p-8 rounded-2xl text-center">
+                <div class="w-14 h-14 bg-navy rounded-xl flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-orange" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.52 3.48A11.87 11.87 0 0 0 12.07 0C5.48 0 .12 5.36.12 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.25-1.64a11.92 11.92 0 0 0 5.81 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.89 9.89 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9a9.84 9.84 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35Z"/>
+                    </svg>
+                </div>
+                <h3 class="font-extrabold text-navy text-lg mb-2">WhatsApp</h3>
+                <p class="text-slate-500 text-sm mb-4">Message us to request a quotation.</p>
+                <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20would%20like%20a%20quote.and"
+                   target="_blank" class="text-orange font-extrabold text-lg">
+                    Chat With Us
+                </a>
+            </div>
+
+            <div class="bg-soft p-8 rounded-2xl text-center">
+                <div class="w-14 h-14 bg-navy rounded-xl flex items-center justify-center mx-auto mb-5">
+                    <svg class="w-7 h-7 text-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s8-6 8-12a8 8 0 1 0-16 0c0 6 8 12 8 12Z"/>
+                        <circle cx="12" cy="9" r="2.5" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3 class="font-extrabold text-navy text-lg mb-2">Our Location</h3>
+                <p class="text-slate-500 text-sm mb-4">Based in Irene, Centurion.</p>
+                <span class="text-orange font-extrabold">Centurion & Surrounding Suburbs</span>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-[#071326] text-white pt-16 pb-28 md:pb-10">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
+
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2.5C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11.5Z"/>
+                            <path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2.5"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-lg">PRECISION</div>
+                        <div class="text-xs text-orange tracking-[.18em] font-bold">PLUMBING CENTURION</div>
+                    </div>
+                </div>
+
+                <p class="text-slate-400 text-sm leading-relaxed max-w-sm">
+                    Trusted 24/7 Emergency & General Plumbers in Centurion — Trading Since 2014. Reliable plumbing services when you need them.
+                </p>
+
+                <div class="mt-5 inline-flex items-center gap-2 text-orange text-sm font-bold">
+                    ★ 4.8 Google Rating
+                    <span class="text-slate-400 font-normal">| 177+ Happy Customers</span>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-extrabold text-lg mb-6">Quick Links</h3>
+                <ul class="space-y-3 text-sm text-slate-400">
+                    <li><a href="#home" class="hover:text-orange transition">Home</a></li>
+                    <li><a href="#about" class="hover:text-orange transition">About Us</a></li>
+                    <li><a href="#services" class="hover:text-orange transition">Our Services</a></li>
+                    <li><a href="#why-us" class="hover:text-orange transition">Why Choose Us</a></li>
+                    <li><a href="#contact" class="hover:text-orange transition">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="font-extrabold text-lg mb-6">Contact Details</h3>
+                <ul class="space-y-4 text-sm text-slate-400">
+                    <li>
+                        <span class="text-orange font-bold">Phone:</span>
+                        <a href="tel:+27622009258" class="hover:text-white"> 062 200 9258</a>
+                    </li>
+                    <li>
+                        <span class="text-orange font-bold">Location:</span>
+                        Irene, Centurion, Gauteng
+                    </li>
+                    <li>
+                        <span class="text-orange font-bold">Hours:</span>
+                        Open 24 Hours, Monday – Sunday
+                    </li>
+                </ul>
+
+                <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20would%20like%20a%20quote.and"
+                   target="_blank"
+                   class="inline-flex mt-6 bg-orange hover:bg-orangeDark text-white px-6 py-3 rounded-lg font-bold text-sm transition">
+                    WhatsApp for a Quote
+                </a>
+            </div>
+        </div>
+
+        <div class="pt-7 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-slate-500">
+            <p>© <span id="year"></span> Precision Plumbing Centurion. All Rights Reserved.</p>
+            <p>Trusted Plumbing. Precise Solutions.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- STICKY MOBILE CONTACT BAR -->
+<div class="mobile-bar fixed bottom-0 left-0 right-0 z-[60] bg-white border-t border-slate-200 shadow-[0_-5px_20px_rgba(0,0,0,0.12)] p-3 md:hidden">
+    <div class="grid grid-cols-2 gap-3 max-w-lg mx-auto">
+
+        <a href="tel:+27622009258"
+           class="flex items-center justify-center gap-2 bg-navy text-white font-extrabold rounded-lg py-4 text-sm active:scale-95 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h3.28a2 2 0 0 1 1.9 1.37l1.1 3.3a2 2 0 0 1-.5 2.1l-1.5 1.5a16 16 0 0 0 6.5 6.5l1.5-1.5a2 2 0 0 1 2.1-.5l3.3 1.1A2 2 0 0 1 21 18.28V21a2 2 0 0 1-2 2h-1C9.16 23 1 14.84 1 5.99V5z"/>
+            </svg>
+            Call Now
+        </a>
+
+        <a href="https://wa.me/27622009258?text=Hi%20Precision%20Plumbing%20Centurion%2C%20I%20would%20like%20a%20quote.and"
+           target="_blank"
+           class="flex items-center justify-center gap-2 bg-orange text-white font-extrabold rounded-lg py-4 text-sm active:scale-95 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.87 11.87 0 0 0 12.07 0C5.48 0 .12 5.36.12 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.25-1.64a11.92 11.92 0 0 0 5.81 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.89 9.89 0 0 1-1.52-5.24c0-5.46 4.44-9.9 9.9-9.9a9.84 9.84 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Z"/>
+            </svg>
+            WhatsApp Quote
+        </a>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+    // Mobile navigation
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    // Close menu when a navigation link is selected
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // Automatically update copyright year
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
